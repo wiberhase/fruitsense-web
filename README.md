@@ -1,8 +1,21 @@
 # FruitSense · Web (PWA + API)
 
+![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat&logo=espressif&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) ![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=flat&logo=pwa&logoColor=white)
+
+
 Medidor de maduración de jitomate. Un **ESP32 con sensor de color** mide el tono del jitomate y envía las lecturas a esta **API en PHP con MySQL**. La **aplicación web instalable (PWA)** muestra las mediciones, guarda el historial, permite calibrar el sensor y clasifica cada jitomate por etapa de maduración según su tono.
 
 > La app Android que usa esta misma interfaz está en [fruitsense-app](https://github.com/wiberhase/fruitsense-app).
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  S["ESP32 + sensor de color"] -->|"envía lecturas"| A["API en PHP"]
+  A <--> D[("MySQL")]
+  P["PWA web"] <-->|"consulta y calibra"| A
+  M["App Android<br/>fruitsense-app"] <-->|"Wi-Fi local"| A
+```
 
 ## Funciones
 
